@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vowel Vault</title>
+<style>
+  body { margin:0; font-family: Georgia, serif; background:#14231f; color:#f2ead2; }
+  #app { max-width:960px; margin:0 auto; padding:20px 28px; }
+  h1 { margin:0; font-size:46px; letter-spacing:3px; color:#ffd98a; }
+  .sub { color:#9fd8c0; margin:2px 0 16px; font-style:italic; font-size:19px; }
+  .stat { font-size:21px; margin:6px 0; }
+  .stat b { color:#ffd98a; }
+  #clue { font-size:24px; color:#cfe8da; margin:14px 0 8px; }
+  #skeleton { display:flex; gap:8px; margin:14px 0 20px; flex-wrap:wrap; }
+  .tile { width:64px; height:76px; border-radius:12px; display:flex; align-items:center; justify-content:center;
+    font-size:40px; text-transform:uppercase; background:#1e3a32; border:2px solid #3f7a66; }
+  .tile.locked { background:#0d1a16; border-color:#ffd98a; color:#ffd98a; }
+  .tile.open { background:#ffd98a; color:#14231f; border-color:#fff2cf; }
+  .vowel { background:#2a5a4a; color:#f2ead2; border:2px solid #9fd8c0; border-radius:12px;
+    padding:10px 18px; font-size:24px; font-family:Georgia,serif; cursor:pointer; margin-right:8px; }
+  .vowel:disabled { opacity:.35; cursor:default; }
+  #guess { font-size:26px; padding:10px 14px; border-radius:10px; border:2px solid #3f7a66;
+    background:#0d1a16; color:#f2ead2; text-transform:uppercase; letter-spacing:3px; width:340px; }
+  button.action { background:#ffd98a; color:#14231f; border:0; border-radius:10px; padding:12px 20px;
+    font-size:19px; font-family:Georgia,serif; cursor:pointer; margin-left:8px; }
+  #message { min-height:30px; font-size:20px; color:#9fd8c0; margin:12px 0; }
+  #log { font-size:17px; color:#cfe8da; line-height:1.5; }
+  #howto { margin-top:18px; background:#1a3029; border:1px solid #3f7a66; border-radius:14px; padding:12px 18px; font-size:17px; line-height:1.45; }
+  #overlay { position:fixed; inset:0; background:rgba(10,20,16,.9); display:none; align-items:center; justify-content:center; }
+  #overlay .card { background:#1e3a32; border:2px solid #ffd98a; border-radius:18px; padding:30px 46px; text-align:center; }
+  #overlay h2 { color:#ffd98a; font-size:38px; margin:0 0 8px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>VOWEL VAULT</h1>
+  <p class="sub">The consonants are free. Every vowel is locked in the vault.</p>
+  <div class="stat">Vault <b id="round">1</b> of 8 &nbsp; Score <b id="score">0</b> &nbsp; Time <b id="time">180</b>s &nbsp; Strikes <b id="strikes">0</b>/3</div>
+  <div id="clue"></div>
+  <div id="skeleton"></div>
+  <div id="vowels"></div>
+  <p style="margin-top:18px"><input id="guess" placeholder="Type the word" autocomplete="off"><button class="action" id="submit">Crack the vault</button><button class="action" id="skip">Skip (-40)</button></p>
+  <div id="message"></div>
+  <div id="log"></div>
+  <div id="howto"><b>How to play:</b> each vault hides a word — you see only its consonant skeleton and a clue. Buy a vowel for <b>30 points</b> to unlock every copy of it, or guess blind and keep the points. A correct guess earns the word's value (length × 20) minus what you spent; a wrong guess is a strike and costs 50. Crack <b>8 vaults</b> before 3 strikes or the 180-second timer runs out.</div>
+</div>
+<div id="overlay"><div class="card"><h2 id="endTitle"></h2><p id="endText"></p><button class="action" id="again">Play again</button></div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
